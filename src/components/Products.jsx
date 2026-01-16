@@ -1,13 +1,14 @@
 import React from 'react';
 import { ShoppingCart, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ImageWithFallback from './ImageWithFallback';
 
 const products = [
   {
     id: 1,
     name: "全价无谷鸡肉猫粮",
     price: "¥128",
-    image: "https://images.unsplash.com/photo-1589924691195-41432c84c161?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    image: "https://image.chukouplus.com/upload/C_1127/file/20220802/5aa418446e209646c6d2a8ff1e64941a.jpg",
     tags: ["热销", "全年龄"],
     bg: "bg-orange-50"
   },
@@ -64,9 +65,9 @@ const Products = () => {
               className="group relative bg-white rounded-[2.5rem] p-4 shadow-xl shadow-gray-100/50 hover:shadow-2xl hover:shadow-brand-orange/10 transition-all duration-500"
             >
               <div className={`relative h-72 rounded-[2rem] overflow-hidden ${product.bg} mb-6`}>
-                <img 
-                  src={product.image} 
-                  alt={product.name} 
+                <ImageWithFallback
+                  src={product.image}
+                  alt={product.name}
                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute top-4 left-4 flex gap-2">
