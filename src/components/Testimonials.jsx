@@ -1,5 +1,6 @@
 import React from 'react';
-import { Star } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const testimonials = [
   {
@@ -27,30 +28,56 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-20 bg-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">铲屎官们的真实反馈</h2>
-          <p className="text-gray-600">听听他们怎么说</p>
+    <section id="testimonials" className="py-24 bg-white relative overflow-hidden">
+      {/* Decorative background */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-yellow/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-green/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="text-center mb-20">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-dark mb-4">铲屎官们的真实反馈</h2>
+            <p className="text-xl text-gray-500 font-medium">听听他们怎么说</p>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((item) => (
-            <div key={item.id} className="bg-white border border-gray-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex gap-1 mb-4 text-yellow-400">
+          {testimonials.map((item, index) => (
+            <motion.div 
+              key={item.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -5 }}
+              className="bg-cream-50 p-10 rounded-[2.5rem] relative group hover:bg-brand-orange hover:text-white transition-colors duration-500"
+            >
+              <Quote className="absolute top-8 right-8 w-12 h-12 text-brand-orange/20 group-hover:text-white/20 transition-colors" />
+              
+              <div className="flex gap-1 mb-6 text-brand-yellow">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-5 h-5 fill-current" />
                 ))}
               </div>
-              <p className="text-gray-600 mb-6 italic">"{item.content}"</p>
+              
+              <p className="text-gray-600 mb-8 italic text-lg leading-relaxed group-hover:text-white/90 transition-colors">
+                "{item.content}"
+              </p>
+              
               <div className="flex items-center gap-4">
-                <img src={item.avatar} alt={item.author} className="w-12 h-12 rounded-full" />
+                <div className="w-14 h-14 rounded-full border-4 border-white overflow-hidden shadow-sm">
+                  <img src={item.avatar} alt={item.author} className="w-full h-full object-cover" />
+                </div>
                 <div>
-                  <h4 className="font-bold text-gray-900">{item.author}</h4>
-                  <p className="text-sm text-gray-500">{item.role}</p>
+                  <h4 className="font-bold text-xl text-brand-dark group-hover:text-white transition-colors">{item.author}</h4>
+                  <p className="text-sm text-gray-500 font-medium group-hover:text-white/80 transition-colors">{item.role}</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
