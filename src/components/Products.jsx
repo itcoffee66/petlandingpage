@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingCart, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import ImageWithFallback from './ImageWithFallback';
 
 const products = [
@@ -43,15 +44,18 @@ const Products = () => {
             <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-dark mb-4">热门产品推荐</h2>
             <p className="text-xl text-gray-500 font-medium">专为挑剔的毛孩子准备的美味盛宴</p>
           </motion.div>
-          <motion.a 
+          <motion.div 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            href="#" 
-            className="hidden md:inline-flex items-center px-6 py-3 rounded-full border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition-colors"
           >
-            查看全部产品 &rarr;
-          </motion.a>
+            <Link 
+              to="/products" 
+              className="hidden md:inline-flex items-center px-6 py-3 rounded-full border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition-colors"
+            >
+              查看全部产品 &rarr;
+            </Link>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -97,9 +101,9 @@ const Products = () => {
         </div>
         
         <div className="mt-12 text-center md:hidden">
-          <a href="#" className="inline-flex items-center px-6 py-3 rounded-full border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition-colors">
+          <Link to="/products" className="inline-flex items-center px-6 py-3 rounded-full border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition-colors">
             查看全部产品 &rarr;
-          </a>
+          </Link>
         </div>
       </div>
     </section>

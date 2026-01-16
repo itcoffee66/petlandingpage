@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,6 +15,20 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navItems = [
+    { name: '首页', href: '#home' },
+    { name: '特点', href: '#features' },
+    { name: '热门产品', href: '#products' },
+    { name: '客户评价', href: '#testimonials' }
+  ];
+
+  const getLink = (href) => {
+    if (pathname === '/') {
+      return href;
+    }
+    return `/${href}`;
+  };
+
   return (
     <header className={`fixed w-full z-50 transition-all duration-300 ${
       scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'
@@ -20,17 +36,21 @@ const Header = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex justify-between items-center">
           <div className="flex items-center">
-            <span className="text-3xl font-bold font-display text-brand-orange tracking-tight">PetLife</span>
+            <Link to="/" className="text-3xl font-bold font-display text-brand-orange tracking-tight">PetLife</Link>
           </div>
           
           <nav className="hidden md:flex space-x-8">
-            {['首页', '特点', '热门产品', '客户评价'].map((item, index) => {
-              const hrefs = ['#home', '#features', '#products', '#testimonials'];
+            {navItems.map((item, index) => {
+              const target = getLink(item.href);
               return (
-                <a key={index} href={hrefs[index]} className="text-brand-dark font-medium hover:text-brand-orange transition-colors relative group">
-                  {item}
+                <Link 
+                  key={index} 
+                  to={target} 
+                  className="text-brand-dark font-medium hover:text-brand-orange transition-colors relative group"
+                >
+                  {item.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-orange transition-all group-hover:w-full"></span>
-                </a>
+                </Link>
               )
             })}
           </nav>
@@ -56,14 +76,17 @@ const Header = () => {
       {isOpen && (
         <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 absolute w-full">
           <div className="px-4 pt-4 pb-6 space-y-2">
-            {['首页', '特点', '热门产品', '客户评价'].map((item, index) => {
-              const hrefs = ['#home', '#features', '#products', '#testimonials'];
+            {navItems.map((item, index) => {
+              const target = getLink(item.href);
               return (
-                <a key={index} href={hrefs[index]} 
-                   className="block px-4 py-3 text-brand-dark font-medium hover:bg-brand-orange/5 hover:text-brand-orange rounded-xl transition-colors" 
-                   onClick={() => setIsOpen(false)}>
-                  {item}
-                </a>
+                <Link 
+                  key={index} 
+                  to={target} 
+                  className="block px-4 py-3 text-brand-dark font-medium hover:bg-brand-orange/5 hover:text-brand-orange rounded-xl transition-colors" 
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
               )
             })}
           </div>

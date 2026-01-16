@@ -1,7 +1,17 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, ArrowUp } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Footer = () => {
+  const { pathname } = useLocation();
+
+  const getLink = (href) => {
+    if (href.startsWith('#')) {
+      return pathname === '/' ? href : `/${href}`;
+    }
+    return href;
+  };
+
   return (
     <footer className="bg-brand-dark text-white pt-32 pb-12 relative overflow-hidden">
       {/* Wave Divider */}
@@ -34,8 +44,8 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-lg mb-6 text-brand-yellow">快速链接</h4>
             <ul className="space-y-4 text-gray-400">
-              <li><a href="#home" className="hover:text-brand-orange transition-colors">首页</a></li>
-              <li><a href="#products" className="hover:text-brand-orange transition-colors">所有产品</a></li>
+              <li><Link to={getLink('#home')} className="hover:text-brand-orange transition-colors">首页</Link></li>
+              <li><Link to="/products" className="hover:text-brand-orange transition-colors">所有产品</Link></li>
               <li><a href="#" className="hover:text-brand-orange transition-colors">关于我们</a></li>
               <li><a href="#" className="hover:text-brand-orange transition-colors">联系客服</a></li>
             </ul>
