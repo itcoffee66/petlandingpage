@@ -1,89 +1,22 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ShoppingCart, Filter, Search, ChevronDown, Plus } from 'lucide-react';
-import ImageWithFallback from '../components/ImageWithFallback';
+import { motion, AnimatePresence } from 'framer-motion';
 
-const allProducts = [
-  {
-    id: 1,
-    name: "全价无谷鸡肉猫粮",
-    price: "¥128",
-    image: "https://images.unsplash.com/photo-1589924691195-41432c84c161?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "cat",
-    tags: ["热销", "全年龄"],
-    bg: "bg-orange-50"
-  },
-  {
-    id: 2,
-    name: "深海鱼油亮毛配方",
-    price: "¥156",
-    image: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "supplements",
-    tags: ["美毛", "护肤"],
-    bg: "bg-blue-50"
-  },
-  {
-    id: 3,
-    name: "冻干生骨肉双拼",
-    price: "¥188",
-    image: "https://images.unsplash.com/photo-1623366302587-b38b1ddaefd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "dog",
-    tags: ["高蛋白", "适口性佳"],
-    bg: "bg-green-50"
-  },
-  {
-    id: 4,
-    name: "天然有机洁牙骨",
-    price: "¥45",
-    image: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "snacks",
-    tags: ["洁牙", "耐咬"],
-    bg: "bg-yellow-50"
-  },
-  {
-    id: 5,
-    name: "幼猫离乳期奶糕",
-    price: "¥89",
-    image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "cat",
-    tags: ["易消化", "高营养"],
-    bg: "bg-pink-50"
-  },
-  {
-    id: 6,
-    name: "大型犬关节养护片",
-    price: "¥210",
-    image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "supplements",
-    tags: ["关节", "老年犬"],
-    bg: "bg-purple-50"
-  },
-  {
-    id: 7,
-    name: "冻干鸡胸肉零食",
-    price: "¥39",
-    image: "https://images.unsplash.com/photo-1608408843596-f31b5646f5b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "snacks",
-    tags: ["纯肉", "0添加"],
-    bg: "bg-red-50"
-  },
-  {
-    id: 8,
-    name: "三文鱼低敏狗粮",
-    price: "¥258",
-    image: "https://images.unsplash.com/photo-1597843786271-105124152c74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    category: "dog",
-    tags: ["低敏", "亮毛"],
-    bg: "bg-indigo-50"
-  }
-];
+const MotionDiv = motion.div;
+const MotionH1 = motion.h1;
+const MotionP = motion.p;
+import { Link } from 'react-router-dom';
+import { ShoppingCart, Search, Plus, Cat, Dog, Bone, Activity, Sparkles } from 'lucide-react';
+import ImageWithFallback from '../components/ImageWithFallback';
+import { products as allProducts } from '../data/products';
+
+/* product data is in src/data/products.js */
 
 const categories = [
-  { id: 'all', name: '全部' },
-  { id: 'cat', name: '猫咪主粮' },
-  { id: 'dog', name: '狗狗主粮' },
-  { id: 'snacks', name: '美味零食' },
-  { id: 'supplements', name: '营养保健' }
+  { id: 'all', name: '全部', icon: Sparkles },
+  { id: 'cat', name: '猫咪主粮', icon: Cat },
+  { id: 'dog', name: '狗狗主粮', icon: Dog },
+  { id: 'snacks', name: '美味零食', icon: Bone },
+  { id: 'supplements', name: '营养保健', icon: Activity }
 ];
 
 const AllProducts = () => {
@@ -97,107 +30,179 @@ const AllProducts = () => {
   });
 
   return (
-    <div className="min-h-screen bg-cream-100 bg-noise pt-24 pb-20">
+    <div className="min-h-screen bg-cream-100 bg-noise pt-24 pb-20 relative overflow-hidden">
+      {/* Decorative Background Blobs */}
+      <div className="fixed top-20 right-0 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl -z-10 animate-blob"></div>
+      <div className="fixed bottom-0 left-0 w-80 h-80 bg-brand-green/5 rounded-full blur-3xl -z-10 animate-blob animation-delay-2000"></div>
+
       <div className="container mx-auto px-4 md:px-6">
         
         {/* Header Section */}
-        <div className="text-center mb-16">
-          <motion.h1 
+        <div className="text-center mb-12">
+          <MotionDiv
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-display font-bold text-brand-dark mb-6"
+            className="inline-block mb-2 px-4 py-1.5 rounded-full bg-brand-yellow/20 text-brand-dark text-sm font-bold tracking-wide"
+          >
+            NATURAL & HEALTHY
+          </MotionDiv>
+          <MotionH1 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-6xl font-display font-bold text-brand-dark mb-4"
           >
             精选好物
-          </motion.h1>
-          <motion.p 
+          </MotionH1>
+          <MotionP 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-xl text-gray-500 max-w-2xl mx-auto"
+            className="text-xl text-gray-500 max-w-2xl mx-auto font-medium"
           >
             为您的爱宠挑选最适合的健康食品与用品
-          </motion.p>
+          </MotionP>
         </div>
 
-        {/* Filters & Search */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
-          <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-6 py-2.5 rounded-full font-bold transition-all ${
-                  activeCategory === cat.id 
-                    ? 'bg-brand-orange text-white shadow-lg shadow-brand-orange/30' 
-                    : 'bg-white text-gray-500 hover:bg-white/80 hover:text-brand-orange'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
+        {/* Filters & Search Bar */}
+        <div className="sticky top-20 z-30 mb-12 bg-white/80 backdrop-blur-xl p-4 rounded-[2rem] shadow-lg border border-white/50">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            {/* Category Tabs */}
+            <div className="flex overflow-x-auto w-full md:w-auto pb-2 md:pb-0 gap-2 no-scrollbar">
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+                const isActive = activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`flex items-center gap-2 px-5 py-3 rounded-full font-bold transition-all whitespace-nowrap relative ${
+                      isActive 
+                        ? 'text-white' 
+                        : 'text-gray-500 hover:text-brand-orange hover:bg-orange-50'
+                    }`}
+                  >
+                    {isActive && (
+                      <MotionDiv
+                        layoutId="activeCategory"
+                        className="absolute inset-0 bg-brand-orange rounded-full shadow-lg shadow-brand-orange/30"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+                    <span className="relative z-10 flex items-center gap-2">
+                      <Icon className="w-4 h-4" />
+                      {cat.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="relative w-full md:w-80">
-            <input
-              type="text"
-              placeholder="搜索产品..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-6 py-3 pl-12 rounded-full bg-white border-none focus:ring-2 focus:ring-brand-orange/20 shadow-sm"
-            />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+            {/* Search Input */}
+            <div className="relative w-full md:w-72 group">
+              <input
+                type="text"
+                placeholder="搜索产品..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full px-5 py-3 pl-11 rounded-full bg-gray-50 border border-transparent focus:bg-white focus:border-brand-orange/50 focus:ring-4 focus:ring-brand-orange/10 transition-all outline-none"
+              />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-orange transition-colors w-5 h-5" />
+            </div>
           </div>
         </div>
 
         {/* Product Grid */}
-        <motion.div 
+        <MotionDiv 
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
         >
-          {filteredProducts.map((product) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              key={product.id}
-              className="group bg-white rounded-[2rem] p-3 shadow-lg hover:shadow-xl hover:shadow-brand-orange/5 transition-all duration-300"
-            >
-              <div className={`relative h-64 rounded-[1.5rem] overflow-hidden ${product.bg} mb-4`}>
-                <ImageWithFallback 
-                  src={product.image} 
-                  alt={product.name} 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute top-3 left-3 flex gap-1 flex-wrap">
-                  {product.tags.map((tag, i) => (
-                    <span key={i} className="bg-white/90 backdrop-blur-md text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <button className="absolute bottom-3 right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg text-brand-dark opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-brand-orange hover:text-white">
-                  <Plus className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <div className="px-3 pb-2">
-                <h3 className="text-lg font-bold text-brand-dark mb-2 line-clamp-1">{product.name}</h3>
-                <div className="flex justify-between items-center mt-2">
-                  <span className="text-2xl font-display font-bold text-brand-orange">{product.price}</span>
-                  <button className="p-2.5 bg-brand-dark text-white rounded-full hover:bg-brand-orange transition-colors">
-                    <ShoppingCart className="w-4 h-4" />
+          <AnimatePresence mode='popLayout'>
+            {filteredProducts.map((product) => (
+              <MotionDiv
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+                key={product.id}
+                className="group bg-white rounded-[2.5rem] p-4 shadow-xl shadow-gray-100/50 hover:shadow-2xl hover:shadow-brand-orange/10 transition-all duration-500 border border-transparent hover:border-brand-orange/10"
+              >
+                {/* Image Area */}
+                <Link
+                  to={`/products/${product.id}`}
+                  className={`block relative h-64 rounded-[2rem] overflow-hidden ${product.bg} mb-5`}
+                  aria-label={`查看商品：${product.name}`}
+                >
+                  <ImageWithFallback 
+                    src={product.image} 
+                    alt={product.name} 
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                  />
+                  
+                  {/* Tags */}
+                  <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
+                    {product.tags.map((tag, i) => (
+                      <span key={i} className="bg-white/90 backdrop-blur-md text-brand-dark text-[10px] font-bold px-3 py-1.5 rounded-full shadow-sm border border-white/50">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Quick Add Button */}
+                  <button
+                    type="button"
+                    onClick={(e) => e.preventDefault()}
+                    className="absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg text-brand-dark translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white z-10"
+                  >
+                    <Plus className="w-6 h-6" />
                   </button>
+
+                  {/* Overlay for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                </Link>
+                
+                {/* Content Area */}
+                <div className="px-2 pb-2">
+                  <div className="flex justify-between items-start mb-2">
+                    <Link to={`/products/${product.id}`} className="flex-1 pr-2">
+                      <h3 className="text-lg font-bold text-brand-dark line-clamp-1 group-hover:text-brand-orange transition-colors">
+                        {product.name}
+                      </h3>
+                    </Link>
+                  </div>
+                  
+                  <p className="text-xs text-gray-500 mb-4 line-clamp-2 min-h-[2.5em]">
+                    {product.description}
+                  </p>
+
+                  <div className="flex justify-between items-center p-1 bg-gray-50 rounded-2xl group-hover:bg-white transition-colors border border-transparent group-hover:border-gray-100">
+                    <span className="text-2xl font-display font-bold text-brand-orange px-3">
+                      {product.price}
+                    </span>
+                    <button className="flex items-center gap-2 px-5 py-2.5 bg-brand-dark text-white rounded-xl hover:bg-brand-orange transition-all font-bold text-sm shadow-md hover:shadow-lg active:scale-95">
+                      <ShoppingCart className="w-4 h-4" />
+                      购买
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </MotionDiv>
+            ))}
+          </AnimatePresence>
+        </MotionDiv>
 
         {filteredProducts.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-gray-500 text-lg">没有找到相关产品</p>
-          </div>
+          <MotionDiv 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-32"
+          >
+            <div className="inline-flex items-center justify-center w-24 h-24 bg-gray-100 rounded-full mb-6 text-gray-400">
+              <Search className="w-10 h-10" />
+            </div>
+            <h3 className="text-xl font-bold text-brand-dark mb-2">没有找到相关产品</h3>
+            <p className="text-gray-500">换个关键词试试看？</p>
+          </MotionDiv>
         )}
       </div>
     </div>

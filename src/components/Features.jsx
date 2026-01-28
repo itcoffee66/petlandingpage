@@ -2,6 +2,8 @@ import React from 'react';
 import { Leaf, Heart, ShieldCheck, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+const MotionDiv = motion.div;
+
 const features = [
   {
     icon: <Leaf className="w-8 h-8 text-brand-green" />,
@@ -36,7 +38,7 @@ const Features = () => {
       
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center mb-20">
-          <motion.div
+          <MotionDiv
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -46,12 +48,12 @@ const Features = () => {
             <p className="text-xl text-gray-500 max-w-2xl mx-auto font-medium">
               我们不仅仅是在做宠物食品，更是在传递一份对生命的尊重与爱护。
             </p>
-          </motion.div>
+          </MotionDiv>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <motion.div 
+            <MotionDiv 
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +69,7 @@ const Features = () => {
               <p className="text-gray-500 leading-relaxed text-lg">
                 {feature.description}
               </p>
-            </motion.div>
+            </MotionDiv>
           ))}
         </div>
       </div>

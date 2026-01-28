@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, PawPrint } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+const MotionDiv = motion.div;
+
 const Hero = () => {
   return (
     <section id="home" className="pt-32 pb-20 md:pt-40 md:pb-32 relative overflow-hidden">
@@ -14,7 +16,7 @@ const Hero = () => {
 
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
-          <motion.div 
+          <MotionDiv 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -67,9 +69,9 @@ const Hero = () => {
                 <p className="text-xs font-medium text-gray-500">已有 10,000+ 铲屎官信赖</p>
               </div>
             </div>
-          </motion.div>
+          </MotionDiv>
 
-          <motion.div 
+          <MotionDiv 
             initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -100,24 +102,24 @@ const Hero = () => {
               </div>
 
               {/* Floating Elements */}
-              <motion.div 
+              <MotionDiv 
                 animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -top-4 -right-4 w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center rotate-12 z-20"
               >
                 <PawPrint className="w-10 h-10 text-brand-orange" />
-              </motion.div>
+              </MotionDiv>
 
-              <motion.div 
+              <MotionDiv 
                 animate={{ y: [10, -10, 10] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute bottom-10 -left-8 bg-white/90 backdrop-blur-md px-6 py-3 rounded-xl shadow-lg border border-white z-20"
               >
                 <p className="font-bold text-brand-dark">0% 谷物添加</p>
                 <p className="text-xs text-gray-500">敏感肠胃也适用</p>
-              </motion.div>
+              </MotionDiv>
             </div>
-          </motion.div>
+          </MotionDiv>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import AllProducts from './pages/AllProducts';
+import ProductDetail from './pages/ProductDetail';
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -34,6 +35,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<AllProducts />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
         </Routes>
         <Footer />
       </div>
